@@ -1,0 +1,6 @@
+Date,Description,Debit,Credit,Balance,Reference
+01/12/2026,Opening balance brought forward,,,10000.00,
+02/12/2026,Customer payment INV-1042,,5250.00,15250.00,FT26001
+03/12/2026,Office rent - December,4500.00,,10750.00,CHQ-118
+04/12/2026,Bank charges,25.00,,10725.00,
+05/12/2026,Supplier payment - ABC Trading,2310.50,,8414.50,FT26002

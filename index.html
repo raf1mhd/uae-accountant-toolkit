@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UAE Accountant Toolkit — free, private, browser-only tools</title>
+  <meta name="description" content="Free open-source tools for UAE accountants: clean bank statement CSVs for Odoo import, calculate 5% VAT, and check WPS payroll files. Everything runs in your browser — no data is uploaded.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Free &amp; open source · No sign-up · No uploads</p>
+      <h1>UAE Accountant Toolkit</h1>
+      <p class="lede">Three small tools UAE accountants reach for every month: clean a bank statement CSV before importing it into Odoo, work out 5% VAT both ways, and sanity-check a WPS payroll file before submission.</p>
+      <p class="privacy"><strong>Private by design:</strong> every calculation runs locally in your browser. Your bank and payroll data never leaves your computer.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="tabs" role="tablist" aria-label="Tools">
+      <button role="tab" aria-selected="true" data-tab="bank">🏦 Bank CSV Cleaner</button>
+      <button role="tab" aria-selected="false" data-tab="vat">🧾 VAT Calculator</button>
+      <button role="tab" aria-selected="false" data-tab="wps">👥 WPS Payroll Checker</button>
+    </nav>
+
+    <!-- BANK -->
+    <section id="panel-bank" class="panel">
+      <h2>Bank statement CSV → clean import file</h2>
+      <p>Paste or upload a bank statement CSV. The tool detects date, description, debit, credit, amount and balance columns, normalises dates to <code>YYYY-MM-DD</code>, converts debit/credit into one signed amount, flags exact duplicates, and gives you a clean CSV (<code>date,label,amount,balance,reference</code>) ready to map in Odoo's import or any accounting system.</p>
+      <div class="row">
+        <label class="file-btn">Upload CSV<input type="file" id="bank-file" accept=".csv,text/csv,text/plain" hidden></label>
+        <button id="bank-sample" type="button">Load sample data</button>
+      </div>
+      <textarea id="bank-input" rows="8" placeholder="Date,Description,Debit,Credit,Balance&#10;01/12/2026,Customer payment - INV-1042,,5250.00,15250.00"></textarea>
+      <div class="row">
+        <button id="bank-run" class="primary" type="button">Clean statement</button>
+        <button id="bank-download" type="button" disabled>Download clean CSV</button>
+      </div>
+      <div id="bank-summary" class="summary" aria-live="polite"></div>
+      <div class="table-scroll"><table id="bank-table"></table></div>
+      <p class="note">Tip: always compare the cleaned totals and closing balance with the bank's own statement before importing. Column names differ between banks and Odoo versions — map the five output columns during import.</p>
+    </section>
+
+    <!-- VAT -->
+    <section id="panel-vat" class="panel" hidden>
+      <h2>UAE VAT calculator (5%)</h2>
+      <p>Add VAT to a net amount, or extract the VAT already inside a gross amount — the two directions accountants mix up most.</p>
+      <div class="grid">
+        <label>Amount (AED)<input type="number" id="vat-amount" min="0" step="0.01" value="1000"></label>
+        <label>VAT rate (%)<input type="number" id="vat-rate" min="0" step="0.01" value="5"></label>
+        <label>Amount is
+          <select id="vat-mode">
+            <option value="net">Net (before VAT)</option>
+            <option value="gross">Gross (VAT included)</option>
+          </select>
+        </label>
+      </div>
+      <div id="vat-result" class="summary" aria-live="polite"></div>
+      <p class="note">Standard UAE VAT rate is 5%. Zero-rated and exempt supplies are different treatments — this calculator only does the arithmetic, it is not tax advice.</p>
+    </section>
+
+    <!-- WPS -->
+    <section id="panel-wps" class="panel" hidden>
+      <h2>WPS payroll file checker</h2>
+      <p>Paste or upload a payroll CSV with employee name, IBAN and salary columns. The checker validates UAE IBANs (AE + 21 digits, mod-97 checksum), flags missing or duplicate IBANs, zero/negative salaries, and totals the payroll so you can agree it to your salary register before generating the SIF file.</p>
+      <div class="row">
+        <label class="file-btn">Upload CSV<input type="file" id="wps-file" accept=".csv,text/csv,text/plain" hidden></label>
+        <button id="wps-sample" type="button">Load sample data</button>
+      </div>
+      <textarea id="wps-input" rows="8" placeholder="Employee,IBAN,Salary&#10;Ahmed Khan,AE070331234567890123456,6500"></textarea>
+      <div class="row">
+        <button id="wps-run" class="primary" type="button">Check payroll</button>
+      </div>
+      <div id="wps-summary" class="summary" aria-live="polite"></div>
+      <div class="table-scroll"><table id="wps-table"></table></div>
+      <p class="note">This is a pre-submission sanity check only. Always confirm the final SIF format and requirements with your bank / WPS agent.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Built by <a href="https://github.com/raf1mhd">Muhammed Rafi</a>, Senior Accountant in Dubai. MIT licensed — free to use, copy and improve. Found a bank format that doesn't parse? Open an issue with a redacted sample.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
